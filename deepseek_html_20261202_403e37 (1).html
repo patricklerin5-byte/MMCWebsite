@@ -1,0 +1,1910 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Metropolitan Manila Commission | Opisyal na Portal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #0A2540;
+            --primary-light: #1A3B5C;
+            --secondary: #C5A059;
+            --accent: #0066CC;
+            --light: #F8FAFC;
+            --dark: #0F172A;
+            --text: #334155;
+            --legis: #5B2C6F;
+            --legis-dark: #3E1C4C;
+            --legis-light: #F4EBF7;
+            --white: #FFFFFF;
+            --gray: #64748B;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            line-height: 1.7;
+            color: var(--text);
+            background: var(--white);
+            overflow-x: hidden;
+            font-size: 15px;
+        }
+
+        /* ============ HEADER ============ */
+        header {
+            background: var(--primary);
+            color: #fff;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.15);
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 8%;
+            background: var(--dark);
+            font-size: 0.75rem;
+            letter-spacing: 0.5px;
+            color: #94a3b8;
+        }
+
+        .header-top strong {
+            color: var(--secondary);
+            font-weight: 600;
+        }
+
+        .header-main {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 8%;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+            color: #fff;
+        }
+
+        .logo-seal {
+            width: 60px;
+            height: 60px;
+            background: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            color: var(--primary);
+            font-size: 1.1rem;
+            border: 2px solid var(--secondary);
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        .logo-text h1 {
+            font-size: 1.35rem;
+            line-height: 1.1;
+            letter-spacing: 0.5px;
+            font-weight: 700;
+        }
+
+        .logo-text p {
+            font-size: 0.75rem;
+            color: var(--secondary);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-top: 3px;
+            font-weight: 600;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 8px;
+            align-items: center;
+        }
+
+        nav ul li a {
+            color: #e2e8f0;
+            text-decoration: none;
+            padding: 10px 16px;
+            border-radius: 4px;
+            font-weight: 500;
+            transition: all 0.2s;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            color: #fff;
+            background: var(--primary-light);
+        }
+
+        nav ul li a.legis-link {
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #fff;
+            background: none;
+            border: none;
+        }
+
+        /* ============ PAGE CONTAINER ============ */
+        .page {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .page.active-page {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* ============ HERO ============ */
+        .hero {
+            background: linear-gradient(90deg, rgba(10, 37, 64, 0.95) 0%, rgba(26, 59, 92, 0.85) 100%),
+                        url('https://images.unsplash.com/photo-1587344513053-7c6e0b9f4b2e?auto=format&fit=crop&w=1920&q=80') center/cover;
+            color: #fff;
+            padding: 100px 8% 120px;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(197, 160, 89, 0.2);
+            border-left: 3px solid var(--secondary);
+            color: var(--secondary);
+            padding: 6px 15px;
+            font-weight: 600;
+            font-size: 0.75rem;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hero h2 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            margin-bottom: 35px;
+            color: #cbd5e1;
+            max-width: 700px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--secondary);
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 4px;
+            transition: all 0.3s;
+            border: 2px solid var(--secondary);
+            cursor: pointer;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn:hover {
+            background: transparent;
+            color: var(--secondary);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #fff;
+            border: 2px solid #fff;
+            margin-left: 10px;
+        }
+
+        .btn-outline:hover {
+            background: #fff;
+            color: var(--primary);
+        }
+
+        .btn-legis {
+            background: var(--legis);
+            color: #fff;
+            border: 2px solid var(--legis);
+        }
+
+        .btn-legis:hover {
+            background: transparent;
+            color: var(--legis);
+        }
+
+        /* ============ SECTIONS ============ */
+        section {
+            padding: 80px 8%;
+        }
+
+        .section-title {
+            text-align: left;
+            margin-bottom: 50px;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 20px;
+        }
+
+        .section-title h2 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            font-weight: 700;
+            position: relative;
+        }
+
+        .section-title h2::before {
+            content: '';
+            position: absolute;
+            left: -15px;
+            top: 0;
+            bottom: 0;
+            width: 5px;
+            background: var(--secondary);
+        }
+
+        .section-title p {
+            color: var(--gray);
+            margin-top: 10px;
+            font-size: 0.95rem;
+        }
+
+        /* ============ ABOUT ============ */
+        .about {
+            background: var(--white);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-img {
+            background: var(--primary);
+            height: 400px;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            text-align: center;
+            padding: 40px;
+            border: 1px solid var(--secondary);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 10px 10px 0 rgba(197, 160, 89, 0.2);
+        }
+
+        .about-img h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--secondary);
+        }
+
+        .about-img p {
+            font-size: 0.9rem;
+            color: #cbd5e1;
+        }
+
+        .about-text h3 {
+            font-size: 1.6rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            color: #475569;
+            text-align: justify;
+        }
+
+        .about-features {
+            list-style: none;
+            margin-top: 30px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .about-features li {
+            padding: 10px 15px;
+            background: var(--light);
+            border-left: 3px solid var(--secondary);
+            font-size: 0.85rem;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* ============ LEGISLATIVE CTA ============ */
+        .legis-cta {
+            background: var(--legis-dark);
+            color: #fff;
+            padding: 60px 8%;
+            text-align: center;
+            border-top: 5px solid var(--secondary);
+            border-bottom: 5px solid var(--secondary);
+        }
+
+        .legis-cta h2 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .legis-cta p {
+            max-width: 800px;
+            margin: 0 auto 30px;
+            font-size: 1rem;
+            color: #d8b4e2;
+        }
+
+        /* ============ CITY ROSTER ============ */
+        .cities {
+            background: var(--light);
+        }
+
+        .cities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .city-card {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            padding: 25px 20px;
+            text-align: center;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .city-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 10px 25px rgba(10, 37, 64, 0.08);
+            transform: translateY(-3px);
+        }
+
+        .city-card .city-icon {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .city-card h4 {
+            color: var(--primary);
+            font-size: 1rem;
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+
+        .city-card .city-type {
+            font-size: 0.8rem;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* ============ DEPARTMENTS ============ */
+        .departments {
+            background: #fff;
+        }
+
+        .dept-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .dept-card {
+            background: #fff;
+            padding: 30px;
+            border: 1px solid #e2e8f0;
+            border-left: 4px solid var(--primary);
+            transition: all 0.3s;
+        }
+
+        .dept-card:hover {
+            border-left-color: var(--secondary);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .dept-icon {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .dept-card h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .dept-card p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* ============ STATS ============ */
+        .stats {
+            background: var(--primary);
+            color: #fff;
+            padding: 60px 8%;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 5px;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .stat-item p {
+            font-size: 0.85rem;
+            color: #cbd5e1;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 10px;
+        }
+
+        /* ============ NEWS ============ */
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .news-card {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s;
+        }
+
+        .news-card:hover {
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        .news-header {
+            height: 140px;
+            background: var(--primary-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--secondary);
+            font-size: 2.5rem;
+            border-bottom: 3px solid var(--secondary);
+        }
+
+        .news-body {
+            padding: 25px;
+        }
+
+        .news-date {
+            color: var(--gray);
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .news-body h3 {
+            color: var(--primary);
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+            line-height: 1.4;
+            font-weight: 700;
+        }
+
+        .news-body p {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        .read-more {
+            color: var(--accent);
+            font-weight: 700;
+            text-decoration: none;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+        }
+
+        .read-more:hover {
+            text-decoration: underline;
+        }
+
+        /* ============ CONTACT ============ */
+        .contact {
+            background: var(--light);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .contact-info h3 {
+            color: var(--primary);
+            margin-bottom: 25px;
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 25px;
+            align-items: flex-start;
+            background: #fff;
+            padding: 20px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .contact-item .icon {
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        .contact-item strong {
+            display: block;
+            color: var(--primary);
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .contact-item p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .contact-form {
+            background: #fff;
+            padding: 40px;
+            border: 1px solid #e2e8f0;
+            border-top: 4px solid var(--primary);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #cbd5e1;
+            border-radius: 2px;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            font-family: inherit;
+            background: var(--light);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: #fff;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* ============ FOOTER ============ */
+        footer {
+            background: var(--dark);
+            color: #94a3b8;
+            padding: 60px 8% 25px;
+            border-top: 5px solid var(--primary);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            color: #fff;
+            margin-bottom: 20px;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+        }
+
+        .footer-col p,
+        .footer-col a {
+            color: #94a3b8;
+            font-size: 0.85rem;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .footer-col a:hover {
+            color: var(--secondary);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 25px;
+            border-top: 1px solid #1e293b;
+            font-size: 0.8rem;
+            color: #64748b;
+        }
+
+        /* ============ LEGISLATIVE PAGE ============ */
+        .legis-hero {
+            background: var(--legis-dark);
+            color: #fff;
+            padding: 80px 8%;
+            border-bottom: 5px solid var(--secondary);
+        }
+
+        .legis-hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .legis-hero p {
+            max-width: 800px;
+            font-size: 1rem;
+            color: #d8b4e2;
+        }
+
+        .legis-body {
+            background: var(--legis-light);
+            padding: 80px 8%;
+        }
+
+        .legis-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .legis-card {
+            background: #fff;
+            border-radius: 4px;
+            padding: 40px;
+            box-shadow: 0 5px 20px rgba(91, 44, 111, 0.08);
+            border-top: 4px solid var(--legis);
+        }
+
+        .legis-card h3 {
+            color: var(--legis);
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+        }
+
+        .legis-card p {
+            color: #475569;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+            text-align: justify;
+        }
+
+        .legis-card ul {
+            list-style: none;
+        }
+
+        .legis-card ul li {
+            padding: 10px 0;
+            display: flex;
+            gap: 15px;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 0.9rem;
+            color: #475569;
+        }
+
+        .legis-card ul li:last-child {
+            border-bottom: none;
+        }
+
+        .legis-card ul li::before {
+            content: '■';
+            color: var(--legis);
+            font-size: 0.7rem;
+            margin-top: 5px;
+        }
+
+        /* Chairman Highlight */
+        .chairman-highlight {
+            background: var(--legis);
+            border-radius: 4px;
+            padding: 50px 40px;
+            color: #fff;
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto 60px;
+            box-shadow: 0 15px 40px rgba(91, 44, 111, 0.25);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .chairman-highlight .chairman-avatar {
+            width: 90px;
+            height: 90px;
+            background: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 2.5rem;
+            color: var(--legis);
+            border: 4px solid var(--secondary);
+        }
+
+        .chairman-highlight h3 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+
+        .chairman-highlight .chair-title {
+            color: var(--secondary);
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .chairman-highlight p {
+            max-width: 700px;
+            margin: 0 auto;
+            color: #e9d5f0;
+            font-size: 0.95rem;
+        }
+
+        /* Council Members */
+        .council-members {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .member-card {
+            background: #fff;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+            border-bottom: 3px solid var(--legis);
+        }
+
+        .member-avatar {
+            width: 70px;
+            height: 70px;
+            background: var(--legis-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 1.5rem;
+            color: var(--legis);
+            border: 2px solid var(--legis);
+        }
+
+        .member-card h4 {
+            color: var(--primary);
+            font-size: 1rem;
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+
+        .member-card .role {
+            color: var(--legis);
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .member-card .loc {
+            color: var(--gray);
+            font-size: 0.8rem;
+        }
+
+        /* Powers */
+        .powers-section {
+            background: var(--primary);
+            color: #fff;
+            padding: 80px 8%;
+        }
+
+        .powers-section .section-title h2 {
+            color: #fff;
+        }
+
+        .powers-section .section-title p {
+            color: #cbd5e1;
+        }
+
+        .powers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .power-card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 4px;
+            padding: 35px 25px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .power-card:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: var(--secondary);
+        }
+
+        .power-card .icon {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+
+        .power-card h4 {
+            color: #fff;
+            margin-bottom: 10px;
+            font-size: 1.05rem;
+            font-weight: 700;
+        }
+
+        .power-card p {
+            font-size: 0.85rem;
+            color: #cbd5e1;
+        }
+
+        /* Back button */
+        .back-home {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--legis);
+            text-decoration: none;
+            font-weight: 700;
+            margin-bottom: 30px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+        }
+
+        .back-home:hover {
+            text-decoration: underline;
+        }
+
+        /* ============ DOCUMENT VIEWER (ORDINANCE PAGE) ============ */
+        .doc-page {
+            background: var(--light);
+            padding: 80px 8%;
+        }
+
+        .doc-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 60px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            border-top: 5px solid var(--primary);
+            font-family: 'Times New Roman', Times, serif;
+            color: #1a1a1a;
+        }
+
+        .doc-header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 20px;
+        }
+
+        .doc-header h4 {
+            font-size: 1rem;
+            font-weight: normal;
+            margin-bottom: 5px;
+        }
+
+        .doc-header h2 {
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .doc-header h3 {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        .doc-header p {
+            font-style: italic;
+            font-size: 0.95rem;
+        }
+
+        .doc-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .doc-title h1 {
+            font-size: 1.6rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            line-height: 1.4;
+            margin-bottom: 10px;
+        }
+
+        .doc-title p {
+            font-size: 1rem;
+            font-weight: bold;
+        }
+
+        .doc-content {
+            font-size: 1rem;
+            line-height: 1.8;
+            text-align: justify;
+        }
+
+        .doc-content p {
+            margin-bottom: 20px;
+        }
+
+        .doc-section-title {
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        .doc-list {
+            margin-left: 30px;
+            margin-bottom: 20px;
+        }
+
+        .doc-list li {
+            margin-bottom: 10px;
+        }
+
+        .doc-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.95rem;
+        }
+
+        .doc-table th, .doc-table td {
+            border: 1px solid #1a1a1a;
+            padding: 12px 15px;
+            text-align: left;
+        }
+
+        .doc-table th {
+            background: #f0f0f0;
+            font-weight: bold;
+        }
+
+        .doc-signatures {
+            margin-top: 60px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .signature-block {
+            text-align: center;
+        }
+
+        .signature-block p {
+            margin-bottom: 5px;
+        }
+
+        .signature-name {
+            font-weight: bold;
+            margin-top: 30px;
+            text-decoration: underline;
+        }
+
+        /* ============ RESPONSIVE ============ */
+        @media (max-width: 992px) {
+            .about-grid,
+            .contact-grid,
+            .legis-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            nav {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--dark);
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.4s;
+            }
+
+            nav.open {
+                max-height: 500px;
+            }
+
+            nav ul {
+                flex-direction: column;
+                padding: 20px 8%;
+                gap: 10px;
+            }
+
+            nav ul li {
+                width: 100%;
+            }
+
+            nav ul li a {
+                display: block;
+                padding: 12px;
+            }
+
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            .header-top {
+                flex-direction: column;
+                gap: 5px;
+                text-align: center;
+                padding: 10px 8%;
+            }
+            
+            .section-title h2::before {
+                left: -10px;
+            }
+
+            .doc-container {
+                padding: 30px;
+            }
+
+            .doc-signatures {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .hero {
+                padding: 80px 8% 100px;
+            }
+
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+
+            section {
+                padding: 60px 8%;
+            }
+
+            .about-features {
+                grid-template-columns: 1fr;
+            }
+
+            .btn {
+                display: block;
+                margin: 10px 0;
+                text-align: center;
+            }
+
+            .btn-outline {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============ HEADER ============ -->
+    <header>
+        <div class="header-top">
+            <div>Republika ng Pilipinas • Kalakhang Maynila</div>
+            <div>Tanggapan ng Komisyon: <strong>(02) 8888-MMC</strong> | <strong>info@mmc.gov.ph</strong></div>
+        </div>
+        <div class="header-main">
+            <a href="#" onclick="showPage('home'); return false;" class="logo">
+                <div class="logo-seal">MMC</div>
+                <div class="logo-text">
+                    <h1>Metropolitan Manila Commission</h1>
+                    <p>Malayang Katawan ng Pamahalaan</p>
+                </div>
+            </a>
+            <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+            <nav id="nav">
+                <ul>
+                    <li><a href="#" onclick="showPage('home'); return false;" class="nav-home active" data-page="home">Home</a></li>
+                    <li><a href="#" onclick="showPage('home'); scrollToId('about'); return false;">Tungkol</a></li>
+                    <li><a href="#" onclick="showPage('home'); scrollToId('cities'); return false;">Hurisdiksyon</a></li>
+                    <li><a href="#" onclick="showPage('home'); scrollToId('departments'); return false;">Departamento</a></li>
+                    <li><a href="#" onclick="showPage('home'); scrollToId('contact'); return false;">Kontak</a></li>
+                    <li><a href="#" onclick="showPage('legislative'); return false;" class="legis-link nav-legis" data-page="legislative">⚖️ Lehislatura</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ============================================================ -->
+    <!-- ============ PAGE 1: HOME ================================== -->
+    <!-- ============================================================ -->
+    <div class="page active-page" id="page-home">
+
+        <!-- HERO -->
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <div class="hero-badge">Opisyal na Portal ng Komisyon</div>
+                <h2>Metropolitan Manila Commission</h2>
+                <p>Isang malayang katawan ng pamahalaan na may sariling lehislatura, pinamumunuan ng Chairman ng MMC. Nagsusulong kami ng maunlad, maayos, at ligtas na Kalakhang Maynila para sa lahat ng mamamayan.</p>
+                <a href="#" onclick="showPage('legislative'); return false;" class="btn btn-legis">Tingnan ang Lehislatura</a>
+                <a href="#" onclick="scrollToId('departments'); return false;" class="btn btn-outline">Mga Departamento</a>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section class="about" id="about">
+            <div class="section-title">
+                <h2>Tungkol sa Komisyon</h2>
+                <p>Ang aming mandato, tungkulin, at bisyon para sa rehiyon.</p>
+            </div>
+            <div class="about-grid">
+                <div class="about-img">
+                    <h3>Metropolitan Manila Commission</h3>
+                    <p>Itinatag bilang isang malayang katawan na may sariling kapangyarihang lehislatibo at administratibo.</p>
+                </div>
+                <div class="about-text">
+                    <h3>Isang Malayang Katawan ng Pamahalaan</h3>
+                    <p>Ang Metropolitan Manila Commission (MMC) ay isang <strong>independent body</strong> na may sariling legal na personalidad. Hindi ito nasasailalim sa direktang kontrol ng alinmang lokal na pamahalaan — sa halip, ito ay may <strong>sariling lehislatura</strong> na binubuo ng mga Commissioner.</p>
+                    <p>Ang mga Commissioner na ito ay mga opisyal na may mandatong magpasa ng mga panuntunan at polisiya para sa buong rehiyon. Ang Konseho ay pinamumunuan ng <strong>Chairman ng MMC</strong>, na siyang nangunguna sa mga sesyon at desisyon ng lehislatura.</p>
+                    
+                    <ul class="about-features">
+                        <li>Independent Body</li>
+                        <li>Sariling Lehislatura</li>
+                        <li>Chairman-led Council</li>
+                        <li>Serbisyong Publiko</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- LEGISLATIVE CTA -->
+        <div class="legis-cta">
+            <h2>⚖️ Tanggapan ng Lehislatura</h2>
+            <p>Ang Metropolitan Manila Council ay binubuo ng mga Commissioner na may sariling mandato. Bisitahin ang aming hiwalay na pahina upang makita ang mga Commissioner, ang Chairman, at ang mga kapangyarihan ng Konseho.</p>
+            <a href="#" onclick="showPage('legislative'); return false;" class="btn btn-outline" style="border-color: var(--secondary); color: var(--secondary);">Pumunta sa Lehislatura</a>
+        </div>
+
+        <!-- CITY ROSTER -->
+        <section class="cities" id="cities">
+            <div class="section-title">
+                <h2>Hurisdiksyon</h2>
+                <p>Ang 17 lungsod at 1 munisipalidad na saklaw ng MMC.</p>
+            </div>
+            <div class="cities-grid">
+                <div class="city-card">
+                    <div class="city-icon">🏙️</div>
+                    <h4>City of Manila</h4>
+                    <div class="city-type">Capital City</div>
+                </div>
+                <div class="city-card">
+                    <div class="city-icon">🏙️</div>
+                    <h4>Quezon City</h4>
+                    <div class="city-type">Largest City</div>
+                </div>
+                <div class="city-card">
+                    <div class="city-icon">🏙️</div>
+                    <h4>Makati City</h4>
+                    <div class="city-type">Financial Hub</div>
+                </div>
+                <div class="city-card">
+                    <div class="city-icon">🏙️</div>
+                    <h4>Pasig City</h4>
+                    <div class="city-type">Business District</div>
+                </div>
+                <div class="city-card">
+                    <div class="city-icon">🏙️</div>
+                    <h4>Taguig City</h4>
+                    <div class="city-type">BGC</div>
+                </div>
+                <div class="city-card">
+                    <div class="city-icon">🏙️</div>
+                    <h4>Caloocan City</h4>
+                    <div class="city-type">North Metro</div>
+                </div>
+                <div class="city-card">
+                    <div class="city-icon">🏙️</div>
+                    <h4>Paranaque City</h4>
+                    <div class="city-type">South Metro</div>
+                </div>
+                <div class="city-card">
+                    <div class="city-icon">🏘️</div>
+                    <h4>Pateros</h4>
+                    <div class="city-type">Munisipalidad</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DEPARTMENTS -->
+        <section class="departments" id="departments">
+            <div class="section-title">
+                <h2>Mga Departamento</h2>
+                <p>Ang mga operating departments sa ilalim ng Komisyon.</p>
+            </div>
+            <div class="dept-grid">
+                <div class="dept-card">
+                    <div class="dept-icon">🚦</div>
+                    <h3>Traffic Management</h3>
+                    <p>Pinagsama-samang pamamahala sa trapiko at daloy ng sasakyan sa buong Kalakhang Maynila.</p>
+                </div>
+                <div class="dept-card">
+                    <div class="dept-icon">🗑️</div>
+                    <h3>Solid Waste Management</h3>
+                    <p>Programa para sa wastong pagtatapon at pag-recycle ng basura sa rehiyon.</p>
+                </div>
+                <div class="dept-card">
+                    <div class="dept-icon">🚓</div>
+                    <h3>Public Safety</h3>
+                    <p>Pagpapatupad ng batas, peace and order, at emergency response services.</p>
+                </div>
+                <div class="dept-card">
+                    <div class="dept-icon">🏥</div>
+                    <h3>Health Services</h3>
+                    <p>Mga programang pangkalusugan, bakuna, at medical assistance para sa mamamayan.</p>
+                </div>
+                <div class="dept-card">
+                    <div class="dept-icon">🏗️</div>
+                    <h3>Infrastructure</h3>
+                    <p>Pagpapaunlad ng mga kalsada, tulay, at pampublikong pasilidad sa Metro Manila.</p>
+                </div>
+                <div class="dept-card">
+                    <div class="dept-icon">🌳</div>
+                    <h3>Environmental Protection</h3>
+                    <p>Pangangalaga sa kalikasan, clean air, at green spaces sa rehiyon.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- STATS -->
+        <section class="stats">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h3>17</h3>
+                    <p>Lungsod</p>
+                </div>
+                <div class="stat-item">
+                    <h3>1</h3>
+                    <p>Munisipalidad</p>
+                </div>
+                <div class="stat-item">
+                    <h3>12+</h3>
+                    <p>Mga Commissioner</p>
+                </div>
+                <div class="stat-item">
+                    <h3>1</h3>
+                    <p>Chairman ng MMC</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- NEWS -->
+        <section class="news" id="news" style="background: #fff;">
+            <div class="section-title">
+                <h2>Mga Balita at Anunsyo</h2>
+                <p>Pinakabagong impormasyon mula sa Tanggapan ng MMC.</p>
+            </div>
+            <div class="news-grid">
+                
+                <!-- BAGONG BALITA 1 -->
+                <div class="news-card">
+                    <div class="news-header">⚖️</div>
+                    <div class="news-body">
+                        <span class="news-date">Enero 15, 2026</span>
+                        <h3>METROPOLITAN ORDINANCE NO. 26-01</h3>
+                        <p><strong>"All Saints General Hospital No Parking and Tow-Away Zone Ordinance of 2026."</strong> Nagpapatupad ng mahigpit na no parking at tow-away zone sa mga paligid ng ospital upang mapanatili ang malayang daloy ng trapiko at emergency response.</p>
+                        <a onclick="showPage('ordinance'); return false;" class="read-more">Basahin ang Buong Ordinansa →</a>
+                    </div>
+                </div>
+
+                <!-- BALITA 2 -->
+                <div class="news-card">
+                    <div class="news-header">🏥</div>
+                    <div class="news-body">
+                        <span class="news-date">Disyembre 5, 2024</span>
+                        <h3>Libreng Medical Mission</h3>
+                        <p>Nagsagawa ng libreng medical mission ang MMC Health Services para sa mga residente ng Metro Manila.</p>
+                        <a href="#" class="read-more">Magbasa pa →</a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section class="contact" id="contact">
+            <div class="section-title">
+                <h2>Makipag-ugnayan</h2>
+                <p>Para sa mga katanungan at serbisyo publiko.</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>Tanggapan ng Komisyon</h3>
+                    <div class="contact-item">
+                        <div class="icon">📍</div>
+                        <div>
+                            <strong>Lokasyon</strong>
+                            <p>MMC Building, Ortigas Center, Pasig City, Metro Manila</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="icon">📞</div>
+                        <div>
+                            <strong>Telepono</strong>
+                            <p>(02) 8888-MMC (662)<br>(02) 8888-1234</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="icon">✉️</div>
+                        <div>
+                            <strong>Email</strong>
+                            <p>info@mmc.gov.ph<br>chairman@mmc.gov.ph</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="icon">🕐</div>
+                        <div>
+                            <strong>Oras ng Operasyon</strong>
+                            <p>Lunes - Biyernes: 8:00 AM - 5:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+                <form class="contact-form" onsubmit="return handleSubmit(event)">
+                    <div class="form-group">
+                        <label for="name">Pangalan</label>
+                        <input type="text" id="name" placeholder="Ilagay ang inyong pangalan" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" placeholder="Ilagay ang inyong email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Paksa</label>
+                        <select id="subject" required>
+                            <option value="">Pumili ng paksa</option>
+                            <option value="Legislatura">Legislatura / Konseho</option>
+                            <option value="Serbisyo">Serbisyo Publiko</option>
+                            <option value="Rehistro">Rehistro / Aplikasyon</option>
+                            <option value="Iba pa">Iba pang Katanungan</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Mensahe</label>
+                        <textarea id="message" placeholder="Isulat ang inyong mensahe..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%;">Ipadala ang Mensahe</button>
+                </form>
+            </div>
+        </section>
+
+    </div><!-- /page-home -->
+
+    <!-- ============================================================ -->
+    <!-- ============ PAGE 2: LEGISLATIVE =========================== -->
+    <!-- ============================================================ -->
+    <div class="page" id="page-legislative">
+
+        <!-- LEGIS HERO -->
+        <section class="legis-hero">
+            <h1>Ang Lehislatura ng MMC</h1>
+            <p>Ang Metropolitan Manila Council ay ang legislative chamber ng mga Commissioner — hiwalay sa mga lokal na pamahalaan at pinamumunuan ng Chairman ng MMC.</p>
+        </section>
+
+        <!-- LEGIS BODY -->
+        <section class="legis-body">
+            <a onclick="showPage('home'); return false;" class="back-home">← Bumalik sa Home</a>
+
+            <div class="legis-grid">
+                <div class="legis-card">
+                    <h3>🏛️ Metropolitan Manila Council</h3>
+                    <p>Ang <strong>Metropolitan Manila Council</strong> ang lehislatibong sangay ng MMC. Binubuo ito ng mga <strong>Commissioner</strong> na may sariling mandato sa ilalim ng MMC — hindi sila mga alkalde ng lungsod, kundi mga opisyal na kabilang sa legislative body ng Komisyon.</p>
+                    <ul>
+                        <li>Binubuo ng mga Commissioner</li>
+                        <li>Pinamumunuan ng <strong>Chairman ng MMC</strong></li>
+                        <li>Namamahala sa pagpasa ng mga panuntunan at resolusyon</li>
+                        <li>Nag-aapruba ng mga polisiya ng Komisyon</li>
+                        <li>Nagsasagawa ng regular na sesyon</li>
+                    </ul>
+                </div>
+
+                <div class="legis-card">
+                    <h3>⚖️ Kapangyarihang Lehislatibo</h3>
+                    <p>Bilang isang independent body, ang MMC Council ng mga Commissioner ay may malawak na kapangyarihang lehislatibo para sa kaunlaran ng rehiyon, sa ilalim ng pamumuno ng Chairman ng MMC.</p>
+                    <ul>
+                        <li>Pagpasa ng mga panuntunang panrehiyon</li>
+                        <li>Pag-apruba ng mga polisiya sa trapiko at transportasyon</li>
+                        <li>Pagtatakda ng mga alituntunin sa solid waste management</li>
+                        <li>Paglikha ng mga programa para sa public safety</li>
+                        <li>Pangangasiwa sa inter-local cooperation</li>
+                        <li>Pagpapatupad ng mga hakbang para sa environmental protection</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- CHAIRMAN HIGHLIGHT -->
+            <div class="chairman-highlight">
+                <div class="chairman-avatar">👤</div>
+                <h3>Hon. Chairman</h3>
+                <div class="chair-title">Chairman ng Metropolitan Manila Commission</div>
+                <p>Ang Chairman ng MMC ang namumuno sa Metropolitan Manila Council at nangangasiwa sa mga sesyon, panuntunan, at resolusyon ng lehislatura. Siya ang pinakamataas na opisyal ng Komisyon.</p>
+            </div>
+
+            <!-- COUNCIL MEMBERS -->
+            <div class="section-title" style="margin-top: 20px; margin-bottom: 20px;">
+                <h2 style="font-size: 1.6rem;">Mga Commissioner ng Konseho</h2>
+                <p style="font-size: 0.95rem;">Ang mga Commissioner na bumubuo sa Metropolitan Manila Council sa ilalim ng Chairman ng MMC</p>
+            </div>
+
+            <div class="council-members">
+                <div class="member-card">
+                    <div class="member-avatar">👤</div>
+                    <h4>Hon. Chairman</h4>
+                    <div class="role">Chairman ng MMC</div>
+                    <div class="loc">Namumuno sa Konseho</div>
+                </div>
+                <div class="member-card">
+                    <div class="member-avatar">⚖️</div>
+                    <h4>Commissioner</h4>
+                    <div class="role">Committee on Legislation</div>
+                    <div class="loc">Panuntunan at Resolusyon</div>
+                </div>
+                <div class="member-card">
+                    <div class="member-avatar">🚦</div>
+                    <h4>Commissioner</h4>
+                    <div class="role">Committee on Traffic</div>
+                    <div class="loc">Transportasyon</div>
+                </div>
+                <div class="member-card">
+                    <div class="member-avatar">🌳</div>
+                    <h4>Commissioner</h4>
+                    <div class="role">Committee on Environment</div>
+                    <div class="loc">Kalikasan at Basura</div>
+                </div>
+                <div class="member-card">
+                    <div class="member-avatar">🚓</div>
+                    <h4>Commissioner</h4>
+                    <div class="role">Committee on Public Safety</div>
+                    <div class="loc">Kapayapaan at Order</div>
+                </div>
+                <div class="member-card">
+                    <div class="member-avatar">💰</div>
+                    <h4>Commissioner</h4>
+                    <div class="role">Committee on Finance</div>
+                    <div class="loc">Badyet at Pondo</div>
+                </div>
+                <div class="member-card">
+                    <div class="member-avatar">🏥</div>
+                    <h4>Commissioner</h4>
+                    <div class="role">Committee on Health</div>
+                    <div class="loc">Kalusugan</div>
+                </div>
+                <div class="member-card">
+                    <div class="member-avatar">🏗️</div>
+                    <h4>Commissioner</h4>
+                    <div class="role">Committee on Infrastructure</div>
+                    <div class="loc">Imprastruktura</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- POWERS -->
+        <section class="powers-section">
+            <div class="section-title">
+                <h2>Kapangyarihan ng Independent Body</h2>
+                <p>Mga kapangyarihang ipinagkaloob sa MMC bilang malayang katawan sa ilalim ng Chairman</p>
+            </div>
+            <div class="powers-grid">
+                <div class="power-card">
+                    <div class="icon">⚖️</div>
+                    <h4>Legislative Power</h4>
+                    <p>Kapangyarihang magpasa ng mga panuntunan at resolusyon para sa rehiyon.</p>
+                </div>
+                <div class="power-card">
+                    <div class="icon">💰</div>
+                    <h4>Fiscal Autonomy</h4>
+                    <p>Malayang pamamahala sa sariling badyet at pondo ng komisyon.</p>
+                </div>
+                <div class="power-card">
+                    <div class="icon">🏛️</div>
+                    <h4>Administrative Power</h4>
+                    <p>Kapangyarihang pamahalaan ang sariling operasyon at kawani.</p>
+                </div>
+                <div class="power-card">
+                    <div class="icon">🔍</div>
+                    <h4>Investigative Power</h4>
+                    <p>Kapangyarihang mag-imbestiga sa mga usaping may kinalaman sa rehiyon.</p>
+                </div>
+                <div class="power-card">
+                    <div class="icon">🤝</div>
+                    <h4>Coordination Power</h4>
+                    <p>Pag-uugnay sa mga lokal na pamahalaan at national agencies.</p>
+                </div>
+                <div class="power-card">
+                    <div class="icon">📜</div>
+                    <h4>Policy-Making</h4>
+                    <p>Pagbuo ng mga polisiyang panrehiyon para sa kaunlaran.</p>
+                </div>
+            </div>
+        </section>
+
+    </div><!-- /page-legislative -->
+
+    <!-- ============================================================ -->
+    <!-- ============ PAGE 3: ORDINANCE VIEWER ====================== -->
+    <!-- ============================================================ -->
+    <div class="page" id="page-ordinance">
+        <div class="doc-page">
+            <div class="doc-container">
+                <a onclick="showPage('home'); scrollToId('news'); return false;" class="back-home" style="font-family: 'Segoe UI', sans-serif;">← Bumalik sa Balita</a>
+                
+                <div class="doc-header">
+                    <h4>REPUBLIC OF THE PHILIPPINES</h4>
+                    <h2>METROPOLITAN MANILA COMMISSION</h2>
+                    <h4>OFFICE OF THE CHAIRMAN</h4>
+                    <h4>TRAFFIC MANAGEMENT BUREAU</h4>
+                    
+                    <h3>METROPOLITAN ORDINANCE NO. 26-01</h3>
+                    <p>Series of 2026</p>
+                </div>
+
+                <div class="doc-title">
+                    <h1>AN ORDINANCE DESIGNATING THE SURROUNDING PERIMETER AND ACCESS ROADS OF ALL SAINTS GENERAL HOSPITAL AS A NO PARKING AND TOW-AWAY ZONE, REGULATING VEHICLE STOPPING AND LOADING ACTIVITIES, AUTHORIZING THE REMOVAL AND IMPOUNDMENT OF UNAUTHORIZED VEHICLES, AND PROVIDING PENALTIES FOR VIOLATIONS THEREOF.</h1>
+                </div>
+
+                <div class="doc-content">
+                    <p><em>BE IT ORDAINED by the Metropolitan Manila Commission, in session duly assembled:</em></p>
+
+                    <div class="doc-section-title">SECTION 1. SHORT TITLE</div>
+                    <p>This ordinance shall be known as the "All Saints General Hospital No Parking and Tow-Away Zone Ordinance of 2026."</p>
+
+                    <div class="doc-section-title">SECTION 2. DECLARATION OF POLICY</div>
+                    <p>The Metropolitan Manila Commission recognizes the importance of maintaining accessible hospital facilities, unobstructed emergency access routes, and orderly traffic conditions surrounding medical institutions.</p>
+                    <p>It is therefore the policy of the Commission to establish appropriate parking restrictions and traffic enforcement measures to ensure the uninterrupted movement of ambulances, emergency response vehicles, medical personnel, patients, and authorized hospital visitors.</p>
+
+                    <div class="doc-section-title">SECTION 3. DESIGNATION OF RESTRICTED AREA</div>
+                    <p>The immediate perimeter and designated access roads surrounding All Saints General Hospital are hereby designated as a <strong>NO PARKING AND TOW-AWAY ZONE</strong>.</p>
+                    <p>The restricted area shall include:</p>
+                    <ul class="doc-list">
+                        <li>a. Main hospital entrance and driveway;</li>
+                        <li>b. Emergency Room entrance and ambulance access lane;</li>
+                        <li>c. Designated ambulance loading and unloading areas;</li>
+                        <li>d. Hospital perimeter roads and adjoining access streets;</li>
+                        <li>e. Fire lanes, emergency exits, and designated emergency vehicle routes; and</li>
+                        <li>f. Pedestrian walkways and designated pedestrian crossings.</li>
+                    </ul>
+                    <p>The exact boundaries of the restricted area shall be identified through official traffic signage and a designated traffic enforcement map.</p>
+
+                    <div class="doc-section-title">SECTION 4. PROHIBITED ACTS</div>
+                    <p>The following activities are strictly prohibited within the designated restricted area:</p>
+                    <ul class="doc-list">
+                        <li>a. Parking unauthorized vehicles along designated no-parking zones;</li>
+                        <li>b. Leaving vehicles unattended along hospital entrances and driveways;</li>
+                        <li>c. Double parking or obstructing the movement of other vehicles;</li>
+                        <li>d. Occupying designated ambulance bays and emergency vehicle spaces;</li>
+                        <li>e. Blocking emergency exits, fire lanes, and hospital access routes;</li>
+                        <li>f. Using loading and unloading areas as permanent parking spaces;</li>
+                        <li>g. Abandoning vehicles along restricted hospital access roads; and</li>
+                        <li>h. Refusing to comply with lawful instructions issued by authorized traffic enforcement personnel.</li>
+                    </ul>
+
+                    <div class="doc-section-title">SECTION 5. AUTHORIZED VEHICLES</div>
+                    <p>The following vehicles shall be permitted to access designated restricted areas when necessary:</p>
+                    <ul class="doc-list">
+                        <li>a. Ambulances and authorized medical emergency vehicles;</li>
+                        <li>b. Firefighting and rescue vehicles;</li>
+                        <li>c. Police and law enforcement vehicles performing official duties;</li>
+                        <li>d. Authorized hospital service vehicles;</li>
+                        <li>e. Vehicles transporting patients requiring immediate medical assistance; and</li>
+                        <li>f. Other vehicles expressly authorized by the Commission or the appropriate hospital authority.</li>
+                    </ul>
+                    <p>Such authorization shall not permit unnecessary parking or obstruction of emergency access routes.</p>
+
+                    <div class="doc-section-title">SECTION 6. LOADING AND UNLOADING REGULATIONS</div>
+                    <p>A designated loading and unloading area may be established near the hospital entrance.</p>
+                    <p>Vehicles transporting patients, hospital personnel, and authorized visitors shall comply with the following:</p>
+                    <ul class="doc-list">
+                        <li>a. Vehicles shall only stop within designated loading and unloading areas;</li>
+                        <li>b. Drivers shall remain prepared to move their vehicles when directed;</li>
+                        <li>c. Vehicles shall not remain longer than necessary to complete passenger loading or unloading;</li>
+                        <li>d. Drivers shall immediately comply with instructions from authorized traffic personnel; and</li>
+                        <li>e. No vehicle shall obstruct ambulance access or emergency operations.</li>
+                    </ul>
+
+                    <div class="doc-section-title">SECTION 7. TOWING AND IMPOUNDMENT</div>
+                    <p>Any vehicle found violating the provisions of this Ordinance shall be subject to citation, towing, and impoundment in accordance with applicable traffic regulations.</p>
+                    <p>Immediate towing may be authorized under the following circumstances:</p>
+                    <ul class="doc-list">
+                        <li>a. A vehicle obstructs the hospital's main entrance or emergency room access.</li>
+                        <li>b. A vehicle occupies a designated ambulance bay;</li>
+                        <li>c. A vehicle blocks a fire lane, emergency exit, or hospital driveway;</li>
+                        <li>d. A vehicle creates an obstruction to emergency medical operations;</li>
+                        <li>e. A vehicle is parked within an officially designated Tow-Away Zone; or</li>
+                        <li>f. The vehicle operator refuses to comply with a lawful order to vacate the restricted area.</li>
+                    </ul>
+
+                    <div class="doc-section-title" style="margin-left: 20px;">7.1. Towing Procedures</div>
+                    <p>Authorized enforcement personnel shall:</p>
+                    <ul class="doc-list">
+                        <li>1. Identify the vehicle and establish the nature of the violation.</li>
+                        <li>2. Record the vehicle description, registration details, and location.</li>
+                        <li>3. Document the violation through photographs or other available evidence when practicable.</li>
+                        <li>4. Coordinate with the authorized towing unit.</li>
+                        <li>5. Supervise the removal and transport of the vehicle.</li>
+                        <li>6. Prepare the appropriate citation and impoundment documentation.</li>
+                    </ul>
+
+                    <div class="doc-section-title">SECTION 8. PENALTIES AND FINES</div>
+                    <p>Any person found violating the provisions of this Ordinance shall be subject to the following penalties:</p>
+                    
+                    <table class="doc-table">
+                        <tr>
+                            <th>Offense Category</th>
+                            <th>Fine</th>
+                            <th>Additional Sanction / Action</th>
+                        </tr>
+                        <tr>
+                            <td>First Offense</td>
+                            <td>P1,000.00</td>
+                            <td>Issuance of a traffic citation</td>
+                        </tr>
+                        <tr>
+                            <td>Second Offense</td>
+                            <td>P2,000.00</td>
+                            <td>Towing and impoundment when warranted</td>
+                        </tr>
+                        <tr>
+                            <td>Third and Subsequent Offenses</td>
+                            <td>P3,000.00</td>
+                            <td>Towing and impoundment</td>
+                        </tr>
+                        <tr>
+                            <td>Obstruction of Emergency Access</td>
+                            <td>P3,000.00</td>
+                            <td>Immediate towing of the offending vehicle</td>
+                        </tr>
+                    </table>
+
+                    <div class="doc-section-title" style="margin-left: 20px;">8.2. Impoundment Fees</div>
+                    <p>Any additional storage or impoundment fees shall be charged in accordance with the approved fee schedule of the Commission.</p>
+
+                    <div class="doc-section-title" style="margin-left: 20px;">8.3. Emergency Towing</div>
+                    <p>Vehicles obstructing ambulance access, emergency entrances, fire lanes, or other designated emergency routes may be immediately towed without unnecessary delay, regardless of the number of previous violations, subject to proper documentation and enforcement procedures.</p>
+
+                    <div class="doc-section-title" style="margin-left: 20px;">8.4. Payment and Vehicle Release</div>
+                    <p>All applicable fines and impoundment fees must be settled with the DMV before the release of an impounded vehicle. An official receipt shall be issued for every payment.</p>
+
+                    <div class="doc-section-title">SECTION 9. IMPLEMENTING AUTHORITY</div>
+                    <p>The Metropolitan Manila Commission, through its Traffic Management Bureau, shall oversee the implementation of this Ordinance.</p>
+                    <p>The Division shall have the following responsibilities:</p>
+                    <ul class="doc-list">
+                        <li>a. Conduct traffic patrols and enforcement operations around the hospital;</li>
+                        <li>b. Monitor compliance with designated parking restrictions;</li>
+                        <li>c. Issue appropriate traffic citations;</li>
+                        <li>d. Coordinate authorized towing and impoundment operations;</li>
+                        <li>e. Install and maintain appropriate traffic signs; and</li>
+                        <li>f. Coordinate with the Philippine National Police, Metropolitan Sheriff Department, and hospital administration when necessary.</li>
+                    </ul>
+
+                    <div class="doc-section-title">SECTION 10. INTER-AGENCY COORDINATION</div>
+                    <p>The Commission shall coordinate with the concerned local government authorities, the Philippine National Police, the Metropolitan Sheriff Department, hospital administration, and authorized towing services to ensure the proper enforcement of this ordinance.</p>
+
+                    <div class="doc-section-title">SECTION 11. SEPARABILITY CLAUSE</div>
+                    <p>If any provision of this Ordinance is declared invalid, the remaining provisions shall remain in full force and effect.</p>
+
+                    <div class="doc-section-title">SECTION 12. REPEALING CLAUSE</div>
+                    <p>All existing rules, regulations, and issuances inconsistent with this Ordinance are hereby repealed, amended, or modified accordingly, subject to the Commission's authority.</p>
+
+                    <div class="doc-section-title">SECTION 13. EFFECTIVITY CLAUSE</div>
+                    <p>This ordinance shall take effect upon its approval and official publication or posting through the recognized channels of the Metropolitan Manila Commission.</p>
+
+                    <div class="doc-signatures">
+                        <div class="signature-block">
+                            <p style="text-align: left; font-weight: bold; margin-bottom: 10px;">SPONSORED BY:</p>
+                            <p class="signature-name">Hon. Hersche Esse</p>
+                            <p>Metropolitan Commissioner</p>
+                        </div>
+                        <div class="signature-block">
+                            <p style="text-align: left; font-weight: bold; margin-bottom: 10px;">ATTESTED BY:</p>
+                            <p class="signature-name">Metropolitan Secretary</p>
+                            <p>&nbsp;</p>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 40px; text-align: center;">
+                        <p style="font-weight: bold; margin-bottom: 10px;">APPROVED BY:</p>
+                        <p class="signature-name" style="display: inline-block; margin-top: 10px;">Hon. Lucien Moreau</p>
+                        <p>Chairman / Commissioner</p>
+                        <p>Metropolitan Manila Commission</p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div><!-- /page-ordinance -->
+
+    <!-- ============ FOOTER ============ -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Metropolitan Manila Commission</h4>
+                <p>Isang independent body na may sariling lehislatura ng mga Commissioner sa ilalim ng Chairman ng MMC, nagsusulong ng maunlad, maayos, at ligtas na Kalakhang Maynila.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Mabilis na Link</h4>
+                <a onclick="showPage('home'); return false;">Home</a>
+                <a onclick="showPage('home'); scrollToId('about'); return false;">Tungkol sa MMC</a>
+                <a onclick="showPage('legislative'); return false;">Lehislatura</a>
+                <a onclick="showPage('home'); scrollToId('cities'); return false;">Hurisdiksyon</a>
+            </div>
+            <div class="footer-col">
+                <h4>Lehislatura</h4>
+                <a onclick="showPage('legislative'); return false;">Metropolitan Manila Council</a>
+                <a onclick="showPage('legislative'); return false;">Chairman ng MMC</a>
+                <a onclick="showPage('legislative'); return false;">Mga Commissioner</a>
+                <a onclick="showPage('legislative'); return false;">Kapangyarihan</a>
+            </div>
+            <div class="footer-col">
+                <h4>Kontak</h4>
+                <p>📍 Ortigas Center, Pasig City</p>
+                <p>📞 (02) 8888-MMC</p>
+                <p>✉️ info@mmc.gov.ph</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Metropolitan Manila Commission. Lahat ng karapatan ay nakalaan.</p>
+            <p style="margin-top: 5px;">Independent Body • Commissioner-based Legislature • Chairman-led Council • Para sa Mamamayan ng Metro Manila 🇵🇭</p>
+        </div>
+    </footer>
+
+    <script>
+        // ============ PAGE NAVIGATION ============
+        function showPage(pageName) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active-page'));
+            const target = document.getElementById('page-' + pageName);
+            if (target) {
+                target.classList.add('active-page');
+            }
+
+            document.querySelectorAll('nav ul li a').forEach(a => a.classList.remove('active'));
+            const navLink = document.querySelector(`nav ul li a[data-page="${pageName}"]`);
+            if (navLink) navLink.classList.add('active');
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            document.getElementById('nav').classList.remove('open');
+        }
+
+        // ============ SCROLL TO SECTION ============
+        function scrollToId(id) {
+            setTimeout(() => {
+                const el = document.getElementById(id);
+                if (el) {
+                    const yOffset = -90;
+                    const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
+                    window.scrollTo({ top: y, behavior: 'smooth' });
+                }
+            }, 100);
+        }
+
+        // ============ MOBILE MENU ============
+        function toggleMenu() {
+            document.getElementById('nav').classList.toggle('open');
+        }
+
+        // ============ CONTACT FORM ============
+        function handleSubmit(e) {
+            e.preventDefault();
+            alert('✅ Salamat! Matagumpay na naipadala ang inyong mensahe sa Tanggapan ng MMC.\n\nMakikipag-ugnayan kami sa inyo sa lalong madaling panahon.');
+            e.target.reset();
+            return false;
+        }
+
+        // Close mobile menu on resize
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 992) {
+                document.getElementById('nav').classList.remove('open');
+            }
+        });
+    </script>
+</body>
+</html>
